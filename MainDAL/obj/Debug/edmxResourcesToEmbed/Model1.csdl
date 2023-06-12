@@ -1,0 +1,31 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Schema Namespace="LogoDBModel" Alias="Self" annotation:UseStrongSpatialTypes="false" xmlns:annotation="http://schemas.microsoft.com/ado/2009/02/edm/annotation" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm">
+  <EntityType Name="TBLKRTMAS">
+    <Key>
+      <PropertyRef Name="INCKEYNO" />
+    </Key>
+    <Property Name="INCKEYNO" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="KRTKODU" Type="String" MaxLength="15" FixedLength="false" Unicode="false" Nullable="false" />
+    <Property Name="ACIKLAMA" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+    <Property Name="NETBANKAKODU" Type="String" MaxLength="10" FixedLength="false" Unicode="false" Nullable="false" />
+    <Property Name="KRTTIPINCKEYNO" Type="Int32" Nullable="false" />
+    <Property Name="ISLETME_KODU" Type="Int16" />
+    <Property Name="KAYITYAPANKUL" Type="String" MaxLength="12" FixedLength="false" Unicode="false" />
+    <Property Name="KAYITTARIHI" Type="DateTime" Precision="3" />
+    <Property Name="DUZELTMEYAPANKUL" Type="String" MaxLength="12" FixedLength="false" Unicode="false" />
+    <Property Name="DUZELTMETARIHI" Type="DateTime" Precision="3" />
+    <Property Name="C_YEDEK1" Type="String" MaxLength="1" FixedLength="true" Unicode="false" />
+    <Property Name="C_YEDEK2" Type="String" MaxLength="1" FixedLength="true" Unicode="false" />
+    <Property Name="I_YEDEK1" Type="Int32" />
+    <Property Name="I_YEDEK2" Type="Int32" />
+    <Property Name="F_YEDEK1" Type="Decimal" Precision="28" Scale="8" />
+    <Property Name="F_YEDEK2" Type="Decimal" Precision="28" Scale="8" />
+    <Property Name="D_YEDEK1" Type="DateTime" Precision="3" />
+    <Property Name="D_YEDEK2" Type="DateTime" Precision="3" />
+    <Property Name="V_YEDEK1" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+    <Property Name="V_YEDEK2" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+  </EntityType>
+  <EntityContainer Name="LogoDBEntities" annotation:LazyLoadingEnabled="true">
+    <EntitySet Name="TBLKRTMAS" EntityType="Self.TBLKRTMAS" />
+  </EntityContainer>
+</Schema>

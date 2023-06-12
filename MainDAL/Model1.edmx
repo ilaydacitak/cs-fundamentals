@@ -1,0 +1,124 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="3.0" xmlns:edmx="http://schemas.microsoft.com/ado/2009/11/edmx">
+  <!-- EF Runtime content -->
+  <edmx:Runtime>
+    <!-- SSDL content -->
+    <edmx:StorageModels>
+      <Schema Namespace="LogoDBModel.Store" Provider="System.Data.SqlClient" ProviderManifestToken="2012" Alias="Self" xmlns:store="http://schemas.microsoft.com/ado/2007/12/edm/EntityStoreSchemaGenerator" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm/ssdl">
+        <EntityType Name="TBLKRTMAS">
+          <Key>
+            <PropertyRef Name="INCKEYNO" />
+          </Key>
+          <Property Name="INCKEYNO" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="KRTKODU" Type="varchar" MaxLength="15" Nullable="false" />
+          <Property Name="ACIKLAMA" Type="varchar" MaxLength="50" />
+          <Property Name="NETBANKAKODU" Type="varchar" MaxLength="10" Nullable="false" />
+          <Property Name="KRTTIPINCKEYNO" Type="int" Nullable="false" />
+          <Property Name="ISLETME_KODU" Type="smallint" />
+          <Property Name="KAYITYAPANKUL" Type="varchar" MaxLength="12" />
+          <Property Name="KAYITTARIHI" Type="datetime" />
+          <Property Name="DUZELTMEYAPANKUL" Type="varchar" MaxLength="12" />
+          <Property Name="DUZELTMETARIHI" Type="datetime" />
+          <Property Name="C_YEDEK1" Type="char" MaxLength="1" />
+          <Property Name="C_YEDEK2" Type="char" MaxLength="1" />
+          <Property Name="I_YEDEK1" Type="int" />
+          <Property Name="I_YEDEK2" Type="int" />
+          <Property Name="F_YEDEK1" Type="decimal" Precision="28" Scale="8" />
+          <Property Name="F_YEDEK2" Type="decimal" Precision="28" Scale="8" />
+          <Property Name="D_YEDEK1" Type="datetime" />
+          <Property Name="D_YEDEK2" Type="datetime" />
+          <Property Name="V_YEDEK1" Type="varchar" MaxLength="50" />
+          <Property Name="V_YEDEK2" Type="varchar" MaxLength="50" />
+        </EntityType>
+        <EntityContainer Name="LogoDBModelStoreContainer">
+          <EntitySet Name="TBLKRTMAS" EntityType="Self.TBLKRTMAS" Schema="dbo" store:Type="Tables" />
+        </EntityContainer>
+      </Schema>
+    </edmx:StorageModels>
+    <!-- CSDL content -->
+    <edmx:ConceptualModels>
+      <Schema Namespace="LogoDBModel" Alias="Self" annotation:UseStrongSpatialTypes="false" xmlns:annotation="http://schemas.microsoft.com/ado/2009/02/edm/annotation" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm">
+        <EntityType Name="TBLKRTMAS">
+          <Key>
+            <PropertyRef Name="INCKEYNO" />
+          </Key>
+          <Property Name="INCKEYNO" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="KRTKODU" Type="String" MaxLength="15" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="ACIKLAMA" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="NETBANKAKODU" Type="String" MaxLength="10" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="KRTTIPINCKEYNO" Type="Int32" Nullable="false" />
+          <Property Name="ISLETME_KODU" Type="Int16" />
+          <Property Name="KAYITYAPANKUL" Type="String" MaxLength="12" FixedLength="false" Unicode="false" />
+          <Property Name="KAYITTARIHI" Type="DateTime" Precision="3" />
+          <Property Name="DUZELTMEYAPANKUL" Type="String" MaxLength="12" FixedLength="false" Unicode="false" />
+          <Property Name="DUZELTMETARIHI" Type="DateTime" Precision="3" />
+          <Property Name="C_YEDEK1" Type="String" MaxLength="1" FixedLength="true" Unicode="false" />
+          <Property Name="C_YEDEK2" Type="String" MaxLength="1" FixedLength="true" Unicode="false" />
+          <Property Name="I_YEDEK1" Type="Int32" />
+          <Property Name="I_YEDEK2" Type="Int32" />
+          <Property Name="F_YEDEK1" Type="Decimal" Precision="28" Scale="8" />
+          <Property Name="F_YEDEK2" Type="Decimal" Precision="28" Scale="8" />
+          <Property Name="D_YEDEK1" Type="DateTime" Precision="3" />
+          <Property Name="D_YEDEK2" Type="DateTime" Precision="3" />
+          <Property Name="V_YEDEK1" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="V_YEDEK2" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+        </EntityType>
+        <EntityContainer Name="LogoDBEntities" annotation:LazyLoadingEnabled="true">
+          <EntitySet Name="TBLKRTMAS" EntityType="Self.TBLKRTMAS" />
+        </EntityContainer>
+      </Schema>
+    </edmx:ConceptualModels>
+    <!-- C-S mapping content -->
+    <edmx:Mappings>
+      <Mapping Space="C-S" xmlns="http://schemas.microsoft.com/ado/2009/11/mapping/cs">
+        <EntityContainerMapping StorageEntityContainer="LogoDBModelStoreContainer" CdmEntityContainer="LogoDBEntities">
+          <EntitySetMapping Name="TBLKRTMAS">
+            <EntityTypeMapping TypeName="LogoDBModel.TBLKRTMAS">
+              <MappingFragment StoreEntitySet="TBLKRTMAS">
+                <ScalarProperty Name="INCKEYNO" ColumnName="INCKEYNO" />
+                <ScalarProperty Name="KRTKODU" ColumnName="KRTKODU" />
+                <ScalarProperty Name="ACIKLAMA" ColumnName="ACIKLAMA" />
+                <ScalarProperty Name="NETBANKAKODU" ColumnName="NETBANKAKODU" />
+                <ScalarProperty Name="KRTTIPINCKEYNO" ColumnName="KRTTIPINCKEYNO" />
+                <ScalarProperty Name="ISLETME_KODU" ColumnName="ISLETME_KODU" />
+                <ScalarProperty Name="KAYITYAPANKUL" ColumnName="KAYITYAPANKUL" />
+                <ScalarProperty Name="KAYITTARIHI" ColumnName="KAYITTARIHI" />
+                <ScalarProperty Name="DUZELTMEYAPANKUL" ColumnName="DUZELTMEYAPANKUL" />
+                <ScalarProperty Name="DUZELTMETARIHI" ColumnName="DUZELTMETARIHI" />
+                <ScalarProperty Name="C_YEDEK1" ColumnName="C_YEDEK1" />
+                <ScalarProperty Name="C_YEDEK2" ColumnName="C_YEDEK2" />
+                <ScalarProperty Name="I_YEDEK1" ColumnName="I_YEDEK1" />
+                <ScalarProperty Name="I_YEDEK2" ColumnName="I_YEDEK2" />
+                <ScalarProperty Name="F_YEDEK1" ColumnName="F_YEDEK1" />
+                <ScalarProperty Name="F_YEDEK2" ColumnName="F_YEDEK2" />
+                <ScalarProperty Name="D_YEDEK1" ColumnName="D_YEDEK1" />
+                <ScalarProperty Name="D_YEDEK2" ColumnName="D_YEDEK2" />
+                <ScalarProperty Name="V_YEDEK1" ColumnName="V_YEDEK1" />
+                <ScalarProperty Name="V_YEDEK2" ColumnName="V_YEDEK2" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+        </EntityContainerMapping>
+      </Mapping>
+    </edmx:Mappings>
+  </edmx:Runtime>
+  <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
+  <Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
+    <Connection>
+      <DesignerInfoPropertySet>
+        <DesignerProperty Name="MetadataArtifactProcessing" Value="EmbedInOutputAssembly" />
+      </DesignerInfoPropertySet>
+    </Connection>
+    <Options>
+      <DesignerInfoPropertySet>
+        <DesignerProperty Name="ValidateOnBuild" Value="true" />
+        <DesignerProperty Name="EnablePluralization" Value="false" />
+        <DesignerProperty Name="IncludeForeignKeysInModel" Value="true" />
+        <DesignerProperty Name="UseLegacyProvider" Value="false" />
+        <DesignerProperty Name="CodeGenerationStrategy" Value="None" />
+      </DesignerInfoPropertySet>
+    </Options>
+    <!-- Diagram content (shape and connector positions) -->
+    <Diagrams></Diagrams>
+  </Designer>
+</edmx:Edmx>
