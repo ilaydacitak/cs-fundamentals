@@ -1,0 +1,401 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+    <title>Query || Sql Query</title>
+
+    <script src=".\Scripts\jquery-3.6.4.min.js"></script>
+    <link rel="stylesheet" type="text/css" href="https://cdn.datatables.net/v/bs4/dt-1.11.2/datatables.min.css" />
+    <script type="text/javascript" src="https://cdn.datatables.net/v/bs4/dt-1.11.2/datatables.min.js"></script>
+    <link rel="stylesheet" href="https://cdn.datatables.net/1.10.25/css/jquery.dataTables.min.css">
+    <script src="https://cdn.datatables.net/1.10.25/js/jquery.dataTables.min.js"></script>
+    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/4.0.0/css/bootstrap.min.css" />
+
+    <script type="text/javascript" language="javascript" src="https://cdn.datatables.net/1.13.4/js/jquery.dataTables.min.js"></script>
+    <script type="text/javascript" language="javascript" src="https://cdn.datatables.net/buttons/2.3.6/js/dataTables.buttons.min.js"></script>
+    <script type="text/javascript" language="javascript" src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.1.3/jszip.min.js"></script>
+    <script type="text/javascript" language="javascript" src="https://cdnjs.cloudflare.com/ajax/libs/pdfmake/0.1.53/pdfmake.min.js"></script>
+    <script type="text/javascript" language="javascript" src="https://cdnjs.cloudflare.com/ajax/libs/pdfmake/0.1.53/vfs_fonts.js"></script>
+    <script type="text/javascript" language="javascript" src="https://cdn.datatables.net/buttons/2.3.6/js/buttons.html5.min.js"></script>
+    <script type="text/javascript" language="javascript" src="https://cdn.datatables.net/buttons/2.3.6/js/buttons.print.min.js"></script>
+
+
+    <style>
+        #results {
+            border-collapse: collapse;
+            width: 100%;
+        }
+
+            #results th {
+                background-color: #4CAF50;
+                color: white;
+                text-align: left;
+                padding: 8px;
+            }
+
+            #results td, #results th {
+                border: 1px solid #ddd;
+                padding: 8px;
+            }
+
+            #results tr:nth-child(even) {
+                background-color: #f2f2f2;
+            }
+
+            #results tr:hover {
+                background-color: #ddd;
+            }
+
+        a {
+            color: #ff69b4; /* koyu pembe */
+            font-weight: bold;
+            text-decoration: none;
+            border: 5px solid green;
+            padding: 1px;
+            display: inline-block;
+            margin-bottom: 5px;
+        }
+
+            a:hover {
+                text-decoration: underline;
+            }
+
+        * {
+            font-family: Courier, monospace;
+        }
+
+        h3 {
+            font-family: Courier, monospace;
+            color: #1E90FF;
+        }
+
+        label {
+            font-size: 18px;
+            margin-right: 10px;
+            padding: 5px;
+            border-radius: 5px;
+        }
+
+        input[type="text"] {
+            font-size: 18px;
+            border: 1px solid black;
+            padding: 5px;
+            border-radius: 5px;
+        }
+
+        button {
+            font-size: 18px;
+            border: 2px solid #C71585;
+            padding: 5px;
+            border-radius: 5px;
+        }
+
+        #Results {
+            font-size: 16px;
+            border: 1px solid green;
+        }
+
+        .arama-kutusu {
+            width: 1000px;
+            height: 30px;
+            border: 2px solid #ccc;
+            border-radius: 10px;
+            padding: 10px;
+        }
+    </style>
+</head>
+<body>
+    <h3>SEARCH || SQL QUERY</h3>
+    <form>
+        <a href="Index.html">Go to index page</a>
+        <br />
+        <label for="search">Sql Query:</label>
+        <input type="text" class="arama-kutusu" id="search" name="search">
+        <button type="button" onclick="QuerySearchNew()">Search</button>
+    </form>
+    <div id="results">
+        <table id="Results">
+            <div id="sorgu-suresi"></div>
+            <div id="ekran-suresi"></div>
+            <div id="veri-cekme-suresi"></div>
+            <div id="kayıt-sayısı"></div>
+        </table>
+    </div>
+    <script>
+
+        /*function QuerySearch() {
+            var search = $('#search').val();
+            $(document).ready(function () {
+                $('#Results').DataTable();
+                $.ajax({
+                    url: '/api/Main/QuerySearch/',
+                    data: {
+                        query: search
+                    },
+                    headers: {
+                        'Content-Type': 'application/x-www-form-urlencoded',
+                        'Access-Control-Allow-Origin': '*'
+                    },
+                    type: "GET",
+                    dataType: "json",
+                    success: function (data) {
+                        var endTime = performance.now();
+                        var queryTime = (endTime - startTime) / 1000;
+                        var keys = [];
+                        var values = [];
+
+                        for (var i = 0; i < data.length; i++) {
+                            var row = data[i];
+                            keys.push(Object.keys(row));
+                            values.push(Object.values(row));
+                        }
+
+                        var grid = "<table><thead><tr>";
+
+                        for (var i = 0; i < keys[0].length; i++)
+                            grid += "<th>" + keys[0][i] + "</th>";
+
+                        grid += "</tr></thead><tbody>";
+
+                        for (var i = 0; i < values.length; i++) {
+                            grid += "<tr>";
+
+                            for (var j = 0; j < values[i].length; j++) {
+                                grid += "<td>" + values[i][j] + "</td>";
+                            }
+
+                            grid += "</tr>";
+                        }
+
+                        
+
+                        grid += "</tbody></table>";
+
+                        document.getElementById("Results").innerHTML = grid;
+                        
+                    }
+                });
+            });
+        }*/
+
+
+        function QuerySearchNew() {
+            var search = $('#search').val();
+            var startTime = performance.now();
+            $(document).ready(function () {
+                
+                $.ajax({
+                    url: '/api/Main/QuerySearchNew/',
+                    data: {
+                        query: search
+                    },
+                    headers: {
+                        'Content-Type': 'application/x-www-form-urlencoded',
+                        'Access-Control-Allow-Origin': '*'
+                    },
+                    type: "GET",
+                    dataType: "json",
+                    success: function (data) {
+                        
+                        var endTime = performance.now();
+                        var queryTime = (endTime - startTime) / 1000;
+
+                        if (data.IsSuccess) {
+
+                            if (data.Data.length == 0) {
+                                
+                                /*var grid = "<table><thead><tr>";
+                                grid += "<th>" + "KAYIT BULUNAMADI" + "</th>";
+                                grid += "</tr></thead><tbody>";*/
+
+                                if ($.fn.DataTable.isDataTable('#Results')) {
+                                    $('#Results').DataTable().destroy();
+                                    $('#Results').empty();
+                                };
+
+                                var table = $('#Results').DataTable({
+                                    data: [["HATA"]],
+                                    columns: [{ title: "KAYIT BULUNAMADI" }],
+                                        
+                                });
+                                
+                                document.getElementById("sorgu-suresi").innerHTML = "Sorgu Süresi: " + queryTime + " Saniye";
+                                document.getElementById("ekran-suresi").innerHTML = "Ekrana Basma Süresi: " + "-" + " Saniye";
+                                document.getElementById("veri-cekme-suresi").innerHTML = "Veri Çekme Süresi: " + data.timeSpan + " Saniye";
+                                document.getElementById("kayıt-sayısı").innerHTML = "Kayıt Sayısı " + data.Data.length;
+
+
+                            }
+                            else {
+                                
+
+                                var keys = [];
+                                var values = [];
+
+                                for (var i = 0; i < data.Data.length; i++) {
+                                    var row = data.Data[i];
+                                    keys.push(Object.keys(row));
+                                    values.push(Object.values(row));
+                                }
+
+                                if ($.fn.DataTable.isDataTable('#Results')) {
+                                    $('#Results').DataTable().destroy();
+                                    $('#Results').empty();
+}
+                                }
+
+                                var table = $('#Results').DataTable({
+                                    
+                                    dom: 'Bfrtip',
+                                    buttons: [
+                                        'copy', 'csv', 'excel', 'pdf', 'print'
+                                    ],
+
+                                    data: values,
+                                    columns: keys[0].map(function (key) {
+                                        return { title: key }
+                                    },
+                                    )
+                                    
+                                });
+                                                                   
+                               /*var grid = "<table><thead><tr>";
+
+                                for (var i = 0; i < keys[0].length; i++)
+                                    grid += "<th>" + keys[0][i] + "</th>";
+
+
+                                grid += "</tr></thead><tbody>";
+
+                                for (var i = 0; i < values.length; i++) {
+                                    grid += "<tr>";
+
+                                    for (var j = 0; j < values[i].length; j++) {
+                                        grid += "<td>" + values[i][j] + "</td>";
+                                    }
+                                    grid += "</tr>"
+
+                                }
+
+
+                                grid += "</tbody ></table > ";
+
+                                document.getElementById("Results").innerHTML = grid;*/
+
+                                var endTime2 = performance.now();
+
+                                var printTime = (endTime2 - endTime) / 1000;
+
+                                
+                                document.getElementById("sorgu-suresi").innerHTML = "Sorgu Süresi: " + queryTime + " Saniye";
+                                document.getElementById("ekran-suresi").innerHTML = "Ekrana Basma Süresi: " + printTime + " Saniye";
+                                document.getElementById("veri-cekme-suresi").innerHTML = "Veri Çekme Süresi: " + data.timeSpan + " Saniye";
+                                document.getElementById("kayıt-sayısı").innerHTML = "Kayıt Sayısı " + data.Data.length;
+                            }
+
+                        
+                    
+                        else {
+
+                            if ($.fn.DataTable.isDataTable('#Results')) {
+                                $('#Results').DataTable().destroy();
+                                $('#Results').empty();
+                            }
+
+                            var table = $('#Results').DataTable({
+                                
+                                data: [[data.ErrorDescription]],
+                                columns: [{ title: "HATA" }]
+                                
+                            });
+
+                            
+
+
+                            /*var grid = "<table><thead><tr>";
+
+                            grid += "<th>" + "HATA" + "</th>";
+
+                            grid += "</tr></thead><tbody><tr>";
+
+                            grid += "<td>" + data.ErrorDescription + "</td>";
+
+                            grid += "</tr></tbody></table>";*/
+
+
+                            document.getElementById("sorgu-suresi").innerHTML = "Sorgu süresi: " + queryTime + " saniye";
+                            document.getElementById("ekran-suresi").innerHTML = "Ekrana Basma Süresi: " + "-" + " Saniye";
+                            document.getElementById("veri-cekme-suresi").innerHTML = "Veri Çekme Süresi: " + "-" + " Saniye";
+                            document.getElementById("kayıt-sayısı").innerHTML = "Kayıt Sayısı " + "-";
+
+                        }
+
+                    }
+                });
+            });
+        }
+
+
+        /*function sortTable(columnIndex) {
+           
+         var table, rows, switching, i, x, y, shouldSwitch;
+
+            table = document.getElementById("Results");
+            switching = true;
+
+            while (switching) {
+                switching = false;
+                rows = table.getElementsByTagName("tr");
+
+                for (i = 1; i < (rows.length - 1); i++) {
+                    shouldSwitch = false;
+
+                    x = rows[i].getElementsByTagName("td")[columnIndex];
+                    y = rows[i + 1].getElementsByTagName("td")[columnIndex];
+
+                    if (x.innerHTML.toLowerCase() > y.innerHTML.toLowerCase()) {
+                        shouldSwitch = true;
+                        break;
+                    }
+                }
+
+                if (shouldSwitch) {
+                    rows[i].parentNode.insertBefore(rows[i + 1], rows[i]);
+                    switching = true;
+                }
+            }
+        }*/
+
+
+
+        /*function filterGrid() {
+            var input = document.getElementById("filterInput");
+            var filter = input.value.toUpperCase();
+            var table = document.getElementById("Results");
+            var tr = table.getElementsByTagName("tr");
+
+            for (var i = 1; i < tr.length; i++) {
+                var td = tr[i].getElementsByTagName("td");
+                var matchFound = false;
+                for (var j = 0; j < td.length; j++) {
+                    var cell = td[j];
+                    if (cell) {
+                        if (cell.innerHTML.toUpperCase().indexOf(filter) > -1) {
+                            matchFound = true;
+                            break;
+                        }
+                    }
+                }
+                if (matchFound) {
+                    tr[i].style.display = "";
+                } else {
+                    tr[i].style.display = "none";
+                }
+            }
+        }*/
+
+
+
+    </script>
+
+</body>
+</html>

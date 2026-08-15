@@ -1,0 +1,31 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Mapping Space="C-S" xmlns="http://schemas.microsoft.com/ado/2009/11/mapping/cs">
+  <EntityContainerMapping StorageEntityContainer="LogoDBModelStoreContainer" CdmEntityContainer="LogoDBEntities">
+    <EntitySetMapping Name="TBLKRTMAS">
+      <EntityTypeMapping TypeName="LogoDBModel.TBLKRTMAS">
+        <MappingFragment StoreEntitySet="TBLKRTMAS">
+          <ScalarProperty Name="INCKEYNO" ColumnName="INCKEYNO" />
+          <ScalarProperty Name="KRTKODU" ColumnName="KRTKODU" />
+          <ScalarProperty Name="ACIKLAMA" ColumnName="ACIKLAMA" />
+          <ScalarProperty Name="NETBANKAKODU" ColumnName="NETBANKAKODU" />
+          <ScalarProperty Name="KRTTIPINCKEYNO" ColumnName="KRTTIPINCKEYNO" />
+          <ScalarProperty Name="ISLETME_KODU" ColumnName="ISLETME_KODU" />
+          <ScalarProperty Name="KAYITYAPANKUL" ColumnName="KAYITYAPANKUL" />
+          <ScalarProperty Name="KAYITTARIHI" ColumnName="KAYITTARIHI" />
+          <ScalarProperty Name="DUZELTMEYAPANKUL" ColumnName="DUZELTMEYAPANKUL" />
+          <ScalarProperty Name="DUZELTMETARIHI" ColumnName="DUZELTMETARIHI" />
+          <ScalarProperty Name="C_YEDEK1" ColumnName="C_YEDEK1" />
+          <ScalarProperty Name="C_YEDEK2" ColumnName="C_YEDEK2" />
+          <ScalarProperty Name="I_YEDEK1" ColumnName="I_YEDEK1" />
+          <ScalarProperty Name="I_YEDEK2" ColumnName="I_YEDEK2" />
+          <ScalarProperty Name="F_YEDEK1" ColumnName="F_YEDEK1" />
+          <ScalarProperty Name="F_YEDEK2" ColumnName="F_YEDEK2" />
+          <ScalarProperty Name="D_YEDEK1" ColumnName="D_YEDEK1" />
+          <ScalarProperty Name="D_YEDEK2" ColumnName="D_YEDEK2" />
+          <ScalarProperty Name="V_YEDEK1" ColumnName="V_YEDEK1" />
+          <ScalarProperty Name="V_YEDEK2" ColumnName="V_YEDEK2" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+  </EntityContainerMapping>
+</Mapping>

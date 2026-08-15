@@ -1,0 +1,31 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Schema Namespace="LogoDBModel.Store" Provider="System.Data.SqlClient" ProviderManifestToken="2012" Alias="Self" xmlns:store="http://schemas.microsoft.com/ado/2007/12/edm/EntityStoreSchemaGenerator" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm/ssdl">
+  <EntityType Name="TBLKRTMAS">
+    <Key>
+      <PropertyRef Name="INCKEYNO" />
+    </Key>
+    <Property Name="INCKEYNO" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="KRTKODU" Type="varchar" MaxLength="15" Nullable="false" />
+    <Property Name="ACIKLAMA" Type="varchar" MaxLength="50" />
+    <Property Name="NETBANKAKODU" Type="varchar" MaxLength="10" Nullable="false" />
+    <Property Name="KRTTIPINCKEYNO" Type="int" Nullable="false" />
+    <Property Name="ISLETME_KODU" Type="smallint" />
+    <Property Name="KAYITYAPANKUL" Type="varchar" MaxLength="12" />
+    <Property Name="KAYITTARIHI" Type="datetime" />
+    <Property Name="DUZELTMEYAPANKUL" Type="varchar" MaxLength="12" />
+    <Property Name="DUZELTMETARIHI" Type="datetime" />
+    <Property Name="C_YEDEK1" Type="char" MaxLength="1" />
+    <Property Name="C_YEDEK2" Type="char" MaxLength="1" />
+    <Property Name="I_YEDEK1" Type="int" />
+    <Property Name="I_YEDEK2" Type="int" />
+    <Property Name="F_YEDEK1" Type="decimal" Precision="28" Scale="8" />
+    <Property Name="F_YEDEK2" Type="decimal" Precision="28" Scale="8" />
+    <Property Name="D_YEDEK1" Type="datetime" />
+    <Property Name="D_YEDEK2" Type="datetime" />
+    <Property Name="V_YEDEK1" Type="varchar" MaxLength="50" />
+    <Property Name="V_YEDEK2" Type="varchar" MaxLength="50" />
+  </EntityType>
+  <EntityContainer Name="LogoDBModelStoreContainer">
+    <EntitySet Name="TBLKRTMAS" EntityType="Self.TBLKRTMAS" Schema="dbo" store:Type="Tables" />
+  </EntityContainer>
+</Schema>

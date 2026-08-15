@@ -1,0 +1,12 @@
+C:\Users\ilayda.citak\source\repos\MainService\MainDAL\bin\Debug\MainDAL.dll.config
+C:\Users\ilayda.citak\source\repos\MainService\MainDAL\bin\Debug\MainDAL.dll
+C:\Users\ilayda.citak\source\repos\MainService\MainDAL\bin\Debug\MainDAL.pdb
+C:\Users\ilayda.citak\source\repos\MainService\MainDAL\bin\Debug\EntityFramework.dll
+C:\Users\ilayda.citak\source\repos\MainService\MainDAL\bin\Debug\EntityFramework.SqlServer.dll
+C:\Users\ilayda.citak\source\repos\MainService\MainDAL\bin\Debug\EntityFramework.xml
+C:\Users\ilayda.citak\source\repos\MainService\MainDAL\bin\Debug\EntityFramework.SqlServer.xml
+C:\Users\ilayda.citak\source\repos\MainService\MainDAL\obj\Debug\MainDAL.csproj.AssemblyReference.cache
+C:\Users\ilayda.citak\source\repos\MainService\MainDAL\obj\Debug\MainDAL.csproj.CoreCompileInputs.cache
+C:\Users\ilayda.citak\source\repos\MainService\MainDAL\obj\Debug\MainDAL.csproj.CopyComplete
+C:\Users\ilayda.citak\source\repos\MainService\MainDAL\obj\Debug\MainDAL.dll
+C:\Users\ilayda.citak\source\repos\MainService\MainDAL\obj\Debug\MainDAL.pdb
