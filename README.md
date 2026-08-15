@@ -7,12 +7,6 @@ A comprehensive repository containing core computer science implementations, dat
 ## Directory Overview
 
 - **Algorithms & Data Structures**: `DataStructureProject`, `LearningDataStructure`, `NQueensProjects`, `WordsOperationsProject`
-- **Parallel & Concurrent Programming**: `DiningPhilosophersProblemsAndVisualization_ParalelProgramming`, `EulersNumber_ParalelProgramming`
-- **OOP & Software Architecture**: `LearningOOP`, `LearningJava`, `OnlineBankingProject`, `VirtualLibrary`, `LibraryProject`, `RuntimeEFCore`, `NetDataProject`, `.NET-Stage1`, `.NET-Stage2`, `IntegrationServicesProject`
+- **Parallel & Concurrent Programming**: `DiningPhilosophers_Parallel`, `EulersNumber_Parallel`
+- **OOP & Software Architecture**: `LearningOOP`, `LearningJava`, `OnlineBankingProject`, `VirtualLibrary`, `LibraryProject`, `RuntimeEFCore`, `NetDataProject`, `DOTNET-Stage1`, `DOTNET-Stage2`, `IntegrationServicesProject`
 - **Foundational Applications**: `Calculator`, `HangmanProject`, `ToDoApp`, `ConverterApplication`
-
----
-
-## License
-
-MIT
